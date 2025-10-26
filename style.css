@@ -1,0 +1,75 @@
+:root{
+	--bg: #f5f7fb;
+	--card: #ffffff;
+	--accent: #4f46e5;
+	--muted: #6b7280;
+	--success: #10b981;
+	--danger: #ef4444;
+	--radius: 10px;
+}
+
+*{box-sizing: border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+	font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+	background: linear-gradient(180deg, var(--bg), #ffffff);
+	color: #111827;
+	-webkit-font-smoothing:antialiased;
+	-moz-osx-font-smoothing:grayscale;
+}
+
+.container{
+	max-width:900px;
+	margin:48px auto;
+	padding:24px;
+}
+
+h1{font-size:1.8rem;margin-bottom:18px}
+
+.box{
+	background: var(--card);
+	border-radius: var(--radius);
+	box-shadow: 0 6px 18px rgba(15,23,42,0.06);
+	padding:18px;
+	margin-bottom:18px;
+}
+
+.new-task-container{
+	display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+}
+
+.new-task-container label{flex:0 0 100%;color:var(--muted);margin-bottom:6px}
+
+#new-task{
+	flex:1 1 320px;padding:10px 12px;border:1px solid #e6e9ef;border-radius:8px;font-size:0.98rem;
+}
+
+#addTask{
+	background:var(--accent);color:#fff;border:0;padding:10px 16px;border-radius:8px;cursor:pointer;font-weight:600;
+}
+
+#addTask:hover{filter:brightness(.96)}
+
+.todo-list, .complete-list{display:inline-block;vertical-align:top;width:100%}
+
+ul{list-style:none;padding-left:0}
+li{
+	display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;margin-bottom:8px;border:1px solid rgba(15,23,42,0.04);
+}
+
+li input[type="checkbox"]{width:18px;height:18px}
+
+li label{flex:1}
+
+.Delete, .Delete:focus, .Delete:active{background:var(--danger);color:#fff;border:0;padding:6px 10px;border-radius:6px;cursor:pointer}
+.Delete:hover{opacity:.95}
+
+.complete-list li{background: linear-gradient(90deg, #f8fafc, #f3f4f6);border-style:dashed}
+.complete-list li label{text-decoration:line-through;color:var(--muted)}
+
+@media (min-width:720px){
+	.todo-list, .complete-list{width:48%}
+}
+
+button:focus, input:focus{outline:3px solid rgba(79,70,229,0.12);outline-offset:2px}
+
